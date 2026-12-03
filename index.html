@@ -141,7 +141,7 @@ ul.checks input:checked ~ .txt{color:var(--sub);}
 .summary .cheer{margin-top:10px; font-size:23px;}
 
 .print-cta{text-align:center; margin:22px 0 0;}
-.print-cta .print-btn{font-size:15px; padding:11px 22px;}
+.print-cta .print-btn{font-size:15px; padding:11px 22px; margin:4px 3px;}
 .print-cta .tip{font-size:13.5px; color:var(--sub); margin:8px 0 0;}
 
 footer{
@@ -210,7 +210,7 @@ footer a{color:var(--pink-deep); font-weight:700; text-decoration:none;}
   <div class="hero-actions">
     <a class="insta" href="https://www.instagram.com/2bin_mom/?hl=ko" target="_blank" rel="noopener">📸 @2bin_mom 인스타 보러가기</a>
     <button type="button" class="share-btn" onclick="shareKakao(this)">💬 카톡으로 공유</button>
-    <button type="button" class="print-btn" onclick="window.print()">🖨️ 인쇄하기</button>
+    <button type="button" class="print-btn" onclick="doPrint()">🖨️ 인쇄하기</button>
   </div>
 </header>
 
@@ -249,8 +249,9 @@ footer a{color:var(--pink-deep); font-weight:700; text-decoration:none;}
   </div>
 
   <div class="print-cta">
-    <button type="button" class="print-btn" onclick="window.print()">🖨️ A4 한 장으로 인쇄하기</button>
-    <p class="tip">인쇄하면 체크칸이 빈칸으로 나와요. 아이랑 같이 펜으로 체크해 보세요!</p>
+    <button type="button" class="print-btn" onclick="doPrint()">🖨️ A4 한 장으로 인쇄하기</button>
+    <a class="print-btn" href="checklist.pdf" target="_blank" rel="noopener">📄 PDF로 받기</a>
+    <p class="tip">인쇄하면 체크칸이 빈칸으로 나와요. 아이랑 같이 펜으로 체크해 보세요!<br>📱 휴대폰은 PDF가 열리면 <b>공유 버튼 → 프린트</b>(또는 파일에 저장)를 눌러 주세요.</p>
   </div>
 </main>
 
@@ -345,6 +346,12 @@ function resetAll(){
 }
 update();
 
+function doPrint(){
+  const ua = navigator.userAgent || "";
+  const mobile = /iPhone|iPad|iPod|Android|Mobile/i.test(ua) || (navigator.maxTouchPoints > 1 && /Macintosh/.test(ua));
+  if (mobile){ location.href = "checklist.pdf"; return; }
+  window.print();
+}
 function shareKakao(btn){
   const url = location.href;
   if (navigator.share){ navigator.share({title:document.title, url}).catch(() => {}); return; }
